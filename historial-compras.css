@@ -1,0 +1,82 @@
+/* ===== GLOBAL PAGE BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0a0a0a;
+  color: white;
+}
+
+/* ===== PAGE HEADER ===== */
+.history-header {
+  padding: 30px;
+  text-align: center;
+  background: rgba(20,20,20,0.9);
+  border-bottom: 1px solid rgba(0,180,255,0.4);
+  box-shadow: 0 0 25px rgba(0,180,255,0.3);
+}
+
+.history-header h1 {
+  font-size: 28px;
+  text-shadow: 0 0 12px #00b4ff;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.history-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ===== PURCHASE CARD ===== */
+.purchase-card {
+  padding: 20px 25px;
+  border-radius: 14px;
+
+  background: rgba(25, 25, 25, 0.93);
+
+  border: 1px solid rgba(255, 0, 178, 0.6);
+  box-shadow: 
+    0 0 15px rgba(255, 0, 178, 0.4),
+    0 0 30px rgba(0, 180, 255, 0.3);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.purchase-card:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 25px rgba(255, 0, 178, 0.7),
+    0 0 50px rgba(0, 180, 255, 0.5);
+}
+
+/* ===== CARD TOP SECTION ===== */
+.purchase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.purchase-top h2 {
+  margin: 0;
+  font-size: 20px;
+  text-shadow: 0 0 10px #ff00b2;
+}
+
+.purchase-date {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ===== DETAILS ===== */
+.purchase-details p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.purchase-details strong {
+  color: #00b4ff;
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=1920, height=1080, initial-scale=1.0"
+    />
+    <title>Preguntas Frecuentes - Dua Lipa en Movistar Arena</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div id="header"></div>
+    <script src="components/header.js" defer></script>
+
+    <!-- HERO -->
+    <section class="hero-faq">
+      <h1>Preguntas <span>Frecuentes</span></h1>
+      <p>
+        Todo lo que necesitás saber para el show de Dua Lipa en Movistar Arena.
+      </p>
+    </section>
+
+    <!-- SECCIÓN CÓMO LLEGAR Y MAPA -->
+    <section class="info-section">
+      <div class="info-card blue">
+        <h2>Cómo llegar</h2>
+        <p>Conocé los medios de transporte que llegan a Movistar Arena.</p>
+        <a
+          href="https://wallpapers.com/images/hd/walter-the-dog-cycjxj6v1bho3c59.jpg"
+          target="_blank"
+          class="info-btn"
+          >Ver más</a
+        >
+      </div>
+
+      <div class="info-card pink">
+        <h2>Estacionamiento</h2>
+        <p>Encontrá estacionamiento para tu show de Dua Lipa.</p>
+        <a
+          href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1KgDgh7USkz3Zsd2kU-aZEwo7r4JmmNV9ZA&s"
+          target="_blank"
+          class="info-btn"
+          >Reservar</a
+        >
+      </div>
+    </section>
+
+    <!-- MAPA INTERACTIVO -->
+    <section class="map-section">
+      <h2>Ubicación</h2>
+      <p>Movistar Arena - Humboldt 450, Villa Crespo, CABA</p>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.8659482018013!2d-58.44735622365891!3d-34.58350187295988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5c9f27ef7a1%3A0x60e171c70cc3f2a5!2sMovistar%20Arena!5e0!3m2!1ses!2sar!4v1693957329044!5m2!1ses!2sar"
+          width="100%"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section fade-in">
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Dónde puedo comprar las entradas?
+          </button>
+          <div class="faq-answer">
+            <p>
+              Las entradas oficiales están disponibles en la web de Movistar
+              Arena y en la boletería del recinto.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Hay sectores con acceso especial?
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sí, contamos con sectores accesibles para personas con movilidad
+              reducida. Deben seleccionarse en la compra.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Cuál es la política de ingreso de menores?
+          </button>
+          <div class="faq-answer">
+            <p>
+              Menores de 3 años no abonan entrada (sin asiento). Desde los 3
+              años requieren entrada propia.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Qué objetos no están permitidos?
+          </button>
+          <div class="faq-answer">
+            <p>
+              No se permite ingresar con cámaras profesionales, palos de selfie,
+              mochilas grandes, objetos punzantes ni aerosoles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="socials">
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+            alt="Gmail"
+        /></a>
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+            alt="Instagram"
+        /></a>
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+            alt="WhatsApp"
+        /></a>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>
+            <div class="legal-links">
+              <a href="#">Políticas de Privacidad</a>
+              <a href="#">Términos y Condiciones</a>
+            </div>
+            <p class="address">Humboldt 450 | Villa Crespo, CABA, Argentina</p>
+            <p class="copyright">
+              © 2025. Movistar Arena. Todos los derechos reservados.
+            </p>
+          </div>
+          <div class="consumer">
+            <a href="#">Defensa del consumidor</a>
+            <button class="danger">Me arrepentí de mi compra</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Script acordeón
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", () => {
+          const answer = button.nextElementSibling;
+          button.classList.toggle("active");
+          answer.style.maxHeight = answer.style.maxHeight
+            ? null
+            : answer.scrollHeight + "px";
+        });
+      });
+    </script>
+  </body>
+</html>

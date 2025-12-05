@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finalizar Compra</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div id="header"></div>
+    <script src="components/header.js" defer></script>
+
+    <!-- 🌟 Checkout Container -->
+    <div class="checkout-container" style="width: 450px; margin: 60px auto">
+      <h2>Finalizar Compra</h2>
+
+      <!-- 🔵 Client Info -->
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Ej: Sofía Martínez" required />
+
+      <label>Email</label>
+      <input type="email" placeholder="Ej: sofia@gmail.com" required />
+
+      <label>Dirección</label>
+      <input type="text" placeholder="Ej: Av. Libertador 1234" required />
+
+      <!-- 🔵 Payment Info -->
+      <label>Número de Tarjeta</label>
+      <input
+        type="text"
+        maxlength="16"
+        placeholder="•••• •••• •••• ••••"
+        required
+      />
+
+      <div style="display: flex; gap: 10px">
+        <div style="flex: 1">
+          <label>Vencimiento</label>
+          <input type="text" maxlength="5" placeholder="MM/AA" required />
+        </div>
+
+        <div style="flex: 1">
+          <label>CVV</label>
+          <input type="text" maxlength="3" placeholder="•••" required />
+        </div>
+      </div>
+
+      <label>Tipo de Pago</label>
+      <select
+        style="
+          width: 100%;
+          padding: 12px;
+          margin-bottom: 15px;
+          border-radius: 8px;
+          border: none;
+          outline: none;
+          background: rgba(255, 255, 255, 0.2);
+          color: white;
+          font-size: 15px;
+        "
+        required
+      >
+        <option value="">Seleccionar...</option>
+        <option>Crédito</option>
+        <option>Débito</option>
+        <option>Mercado Pago</option>
+        <option>Transferencia</option>
+      </select>
+
+      <!-- 🔥 Order Total -->
+      <p style="margin: 10px 0 20px; font-size: 18px">
+        Total a pagar: $<span id="checkout-total">75.00</span>
+      </p>
+
+      <!-- 🟣 Pay Button -->
+      <button id="btn-pagar">Pagar Ahora</button>
+    </div>
+
+    <!-- 🔥 Purchase Confirmation Popup -->
+    <div id="purchase-popup" class="popup-overlay" style="display: none">
+      <div class="popup-box">
+        <h2>¡Compra realizada! 🎉</h2>
+
+        <div class="popup-summary">
+          <p><strong>Producto:</strong> <span id="summary-product"></span></p>
+          <p><strong>Cantidad:</strong> <span id="summary-qty"></span></p>
+          <p>
+            <strong>Precio total:</strong> $<span id="summary-total"></span>
+          </p>
+        </div>
+
+        <button class="popup-btn" id="popup-ok">OK</button>
+      </div>
+    </div>
+
+    <script>
+      // 🔹 Trigger popup when clicking Pagar Ahora
+      document
+        .getElementById("btn-pagar")
+        .addEventListener("click", function () {
+          // Get checkout total
+          const total = document.getElementById("checkout-total").textContent;
+
+          // Fill popup summary values
+          document.getElementById("summary-product").textContent =
+            "Compra en línea";
+          document.getElementById("summary-qty").textContent = "1";
+          document.getElementById("summary-total").textContent = total;
+
+          // Show popup
+          document.getElementById("purchase-popup").style.display = "flex";
+        });
+
+      // 🔹 Close popup on OK
+      document
+        .getElementById("popup-ok")
+        .addEventListener("click", function () {
+          document.getElementById("purchase-popup").style.display = "none";
+        });
+
+      // 🔹 Close on background click
+      document
+        .getElementById("purchase-popup")
+        .addEventListener("click", function (e) {
+          if (e.target === e.currentTarget) {
+            document.getElementById("purchase-popup").style.display = "none";
+          }
+        });
+    </script>
+  </body>
+</html>

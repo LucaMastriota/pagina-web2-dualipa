@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=1920, height=1080, initial-scale=1.0"
+    />
+    <title>Dua Lipa en Movistar Arena</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const username = localStorage.getItem("username");
+
+        const loginBtn = document.querySelector(".login");
+        const usernameSpan = document.querySelector(".username");
+        const logoutBtn = document.querySelector(".logout-btn");
+
+        if (username) {
+          // oculto botón login
+          loginBtn.style.display = "none";
+
+          // muestro username
+          usernameSpan.style.display = "inline-block";
+          usernameSpan.textContent = "Hola " + username + "!";
+        } else {
+          // mostrar botón login (por si hay logout)
+          loginBtn.style.display = "inline-block";
+          usernameSpan.style.display = "none";
+          logoutBtn.style.display = "none";
+        }
+
+        // 🔴 CERRAR SESIÓN
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("logged");
+          localStorage.removeItem("username");
+          window.location.href = "login.html";
+        });
+      });
+    </script>
+  </head>
+
+  <body>
+    <div>
+      Hola
+    </div>
+    <!-- HEADER -->
+    <div id="header"></div>
+    <script src="components/header.js" defer></script>
+
+    <section class="hero">
+      <h1>
+        Dua Lipa en el <span>Movistar Arena</span><br />25 Septiembre 2025
+      </h1>
+    </section>
+
+    <section class="dua-event fade-in">
+      <h2>Evento Exclusivo</h2>
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carousel-track">
+          <img src="img/dua_lipa2.jpg" alt="Dua Lipa 1" />
+          <img src="img/dua_lipa.jpg" alt="Dua Lipa 2" />
+          <img src="img/dua_lipa4.webp" alt="Dua Lipa 3" />
+          <img src="img/dua_lipa2.jpg" alt="Dua Lipa 1" />
+          <img src="img/dua_lipa.jpg" alt="Dua Lipa 2" />
+          <img src="img/dua_lipa4.webp" alt="Dua Lipa 3" />
+        </div>
+      </div>
+
+      <div class="event-info">
+        <h3>Dua Lipa - Tour 2025</h3>
+        <p>
+          Un show único en Buenos Aires. No te pierdas la oportunidad de vivir
+          la experiencia Dua Lipa en el Movistar Arena.
+        </p>
+        <button>Comprar entradas</button>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="info-box blue fade-in">
+        <h3>Cómo llegar</h3>
+
+        <p>Conocé los medios de transporte que llegan a Movistar Arena</p>
+
+        <a href="preguntas.html"><button class="outline">Ver más</button></a>
+      </div>
+
+      <div class="info-box purple fade-in">
+        <h3>Estacionamiento</h3>
+
+        <p>Encontrá estacionamiento para tu show</p>
+
+        <a href="preguntas.html"><button class="outline">Reservar</button></a>
+      </div>
+    </section>
+
+    <section class="faq fade-in">
+       
+      <h3>¿Tenés alguna duda?</h3>
+       
+      <p>Revisá la info de todas las preguntas frecuentes</p>
+        <a href="preguntas.html">Ir a preguntas frecuentes</a>
+    </section>
+
+     
+    <footer class="footer">
+       
+      <div class="socials">
+           
+        <a
+          href="https://wallpapers.com/images/hd/walter-the-dog-cycjxj6v1bho3c59.jpg"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+            alt="Gmail"
+        /></a>
+           
+        <a
+          href="https://i.pinimg.com/564x/84/ae/8b/84ae8bbce1f3f4137643da59aa7e55c4.jpg"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+            alt="Instagram"
+        /></a>
+           
+        <a
+          href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1KgDgh7USkz3Zsd2kU-aZEwo7r4JmmNV9ZA&s"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+            alt="WhatsApp"
+        /></a>
+         
+      </div>
+       
+      <div class="footer-bottom">
+           
+        <div class="footer-bottom-content">
+               
+          <div>
+                   
+            <div class="legal-links">
+                        <a href="#">Políticas de Privacidad</a>          
+              <a href="#">Términos y Condiciones</a>        
+            </div>
+                   
+            <p class="address">
+              Humboldt 450 | Villa Crespo, Ciudad Autónoma de Buenos Aires,
+              Argentina
+            </p>
+                   
+            <p class="copyright">
+              Copyright © 2024. Movistar Arena. Todos los derechos reservados.
+            </p>
+                 
+          </div>
+               
+          <div class="consumer">
+                   
+            <a
+              href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1KgDgh7USkz3Zsd2kU-aZEwo7r4JmmNV9ZA&s"
+              >Defensa del consumidor</a
+            >
+                    <button class="danger">Me arrepentí de mi compra</button>  
+               
+          </div>
+             
+        </div>
+         
+      </div>
+    </footer>
+
+    <script>
+      // CAROUSEL
+      const carouselTrack = document.getElementById("carouselTrack");
+      const carouselSlides = Array.from(carouselTrack.children);
+
+      let carouselIndex = 0;
+      let carouselAuto;
+
+      function updateCarousel() {
+        carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`;
+      }
+
+      /* ---- BUTTONS ---- */
+      carouselNext.addEventListener("click", () => {
+        carouselIndex = (carouselIndex + 1) % carouselSlides.length;
+        updateCarousel();
+        restartCarousel();
+      });
+
+      carouselPrev.addEventListener("click", () => {
+        carouselIndex =
+          (carouselIndex - 1 + carouselSlides.length) % carouselSlides.length;
+        updateCarousel();
+        restartCarousel();
+      });
+
+      /* ---- AUTOPLAY ---- */
+      function startCarousel() {
+        carouselAuto = setInterval(() => {
+          carouselIndex = (carouselIndex + 1) % carouselSlides.length;
+          updateCarousel();
+        }, 3000);
+      }
+
+      function restartCarousel() {
+        clearInterval(carouselAuto);
+        startCarousel();
+      }
+
+      /* INIT */
+      updateCarousel();
+      startCarousel();
+    </script>
+  </body>
+</html>
